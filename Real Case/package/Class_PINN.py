@@ -8,7 +8,7 @@ class PINN(nn.Module):
     """
 
     def __init__(self, device, inputs, layers, activation=nn.Tanh(),
-                 Fourier_features=False,
+                 Fourier_features=True,
                  seed=None, N_FF=5):
         """
         Initialize a `PINN` instance.

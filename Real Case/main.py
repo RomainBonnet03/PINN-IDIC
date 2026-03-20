@@ -72,7 +72,7 @@ else:
 ## Definition of the PINN for sigma ##
 model_sigma = PINN(device, inputs, layers=[
                    2, 50, 50, 50, 50, 3], N_FF=5, Fourier_features=True,
-                   seed=3112001)
+                   seed=10)
 
 ## Definiton of the multilevel PINN for u ##
 
@@ -90,7 +90,7 @@ N_FFs = {'0,0': 0,
 shape_fncts = []
 
 multilevel_u = MultiLevelPINN(device, inputs, 1, 2, layers, shape_fncts, scale_factors,
-                              N_FFs, seed=3112001, activation=torch.sin)
+                              N_FFs, seed=10, activation=torch.sin)
 
 ## Definition of the DIC model ##
 I_0_torch = torch.from_numpy(np.asarray(io.imread(
@@ -122,7 +122,7 @@ metamodel = MetaModel(device, inputs,
                       multilevel_u,
                       E_ref=E_ref_value, mesh_E=mesh_E,
                       dic_model=dic_model,
-                      seed=3112001,
+                      seed=10,
                       Efunc=None,
                       max_iter_saved=10**6)
 

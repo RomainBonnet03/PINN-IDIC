@@ -202,7 +202,7 @@ def display_E(metamodel, display_mesh=True, alpha_mesh=0.5):
     x = metamodel.inputs.train[:, 0].detach().numpy()
     y = metamodel.inputs.train[:, 1].detach().numpy()
     h = ax.scatter(x, y, c=E_est, s=2**4,
-                   cmap='jet',
+                   cmap=plt.cm.get_cmap('jet').reversed(),
                    norm=norm)
     plt.colorbar(h, ax=ax)
     ax.set_xlabel(r'$x$ \ [mm]')

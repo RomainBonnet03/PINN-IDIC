@@ -250,7 +250,7 @@ class Mesh():
 
     def structuredmesh_projection(self, elt_size):
         """
-        Function that map the domain (discarding potential holes) with a structured Q4 mesh, of which the element size is
+        Function that maps the domain (discarding potential holes) with a structured Q4 mesh, of which the element size is
         typically set as the caracteristic element size of the parent mesh. It creates as well a connectivity table 
         between the two meshes.
         """
