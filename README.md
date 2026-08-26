@@ -13,7 +13,7 @@ Each application case contains a "package" folder which corresponds to the backe
 
 
 > [!NOTE]
-> The presented code is a work in progress and is not meant to be used as a classical Python library in its current format. For the same reason, > please do not hesitate to report any bug. 
+> The presented code is a work in progress and is not meant to be used as a classical Python library in its current format. For the same reason, please do not hesitate to report any bug. 
 
 ## Reference :
 [1] P. L. Reu et al., « DIC Challenge: Developing Images and Guidelines for Evaluating Accuracy and Resolution of 2D Analyses », Exp Mech, vol. 58, nᵒ 7, p. 1067‑1099, sept. 2018, doi: 10.1007/s11340-017-0349-0.
