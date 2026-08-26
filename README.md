@@ -11,12 +11,13 @@ It contains:
 
 Each application case contains a "package" folder which corresponds to the backends and a "main" file which corresponds to the program to run. 
 
+
+> [!NOTE]
+> The presented code is a work in progress and is not meant to be used as a classical Python library in its current format. For the same reason, > please do not hesitate to report any bug. 
+
 ## Reference :
 [1] P. L. Reu et al., « DIC Challenge: Developing Images and Guidelines for Evaluating Accuracy and Resolution of 2D Analyses », Exp Mech, vol. 58, nᵒ 7, p. 1067‑1099, sept. 2018, doi: 10.1007/s11340-017-0349-0.
 
 [2] Réthoré Julien and Seghir Rian, “Dataset for CLOVER PMMA experiment”. Zenodo, Jan. 24, 2023. doi: 10.5281/zenodo.7564984.
 
 [3] P. L. Reu et al., « DIC Challenge 2.0: Developing Images and Guidelines for Evaluating Accuracy and Resolution of 2D Analyses: Focus on the Metrological Efficiency Indicator », Exp Mech, vol. 62, nᵒ 4, p. 639‑654, avr. 2022, doi: 10.1007/s11340-021-00806-6.
-
-> [!NOTE]
-> The presented code is a work in progress and is not meant to be used as a classic Python library in its current format. For the same reason
