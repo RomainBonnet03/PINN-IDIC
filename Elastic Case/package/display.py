@@ -215,7 +215,7 @@ def display_E(metamodel, X, Y, display_mesh=True, alpha_mesh=0.5):
     bounds = np.linspace(np.min(E_est), np.max(E_est), 21)
     norm = colors.BoundaryNorm(boundaries=bounds, ncolors=256)
     h = ax.imshow(E_est.reshape(X.shape).T,
-                  cmap='jet',
+                  cmap='turbo',
                   norm=norm,
                   extent=[torch.min(X), torch.max(
                       X), torch.min(Y), torch.max(Y)],

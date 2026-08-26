@@ -26,6 +26,8 @@ from package.Class_Inputs import Inputs
 from package.Class_MultiLevelPINN import MultiLevelPINN
 from package.Class_Metamodel import MetaModel
 from package import display
+import pickle
+from pathlib import Path
 device = torch.device('cpu')
 
 root = '/Users/romainbonnet-eymard/Desktop/These/DIC/Code Article 2/'
@@ -40,7 +42,8 @@ coloc_inputs = Inputs(device, N_coloc=[100, 1000], N_coloc_bc=[100, 100, 500, 50
 
 ## Definition of the PINN for sigma ##
 model_sigma = PINN(device, coloc_inputs, layers=[
-                   2, 50, 50, 50, 3], N_FF=1)
+                   2, 50, 50, 50, 3], N_FF=1,
+                   seed=3112001)
 
 ## Definiton of the multilevel PINN for u ##
 
@@ -169,7 +172,7 @@ else:
         return alpha_0 * u_0_0 + alpha_1 * u_1_0
 
     scale_factor = torch.mean(
-        torch.abs(u_0(coloc_inputs.train)[:, 1].detach()))/10
+        torch.abs(u_0(metamodel.dic_model.from_px_2_rwc(pixel_train))[:, 1].detach()))/10
 
     metamodel.multilevel_u.scale_factors['0,1'] = scale_factor
     metamodel.multilevel_u.scale_factors['1,1'] = scale_factor
@@ -212,11 +215,17 @@ if initialise_sigma:
 
     torch.save(metamodel.model_sigma.state_dict(),
                'Saved_results/model_sigma_initialised.pth')
+    with open('Saved_results/normalized_losses_pretrained.pkl', 'wb') as outp:
+        pickle.dump(metamodel._MetaModel__normalized_losses,
+                    outp, pickle.HIGHEST_PROTOCOL)
 
 else:
     metamodel.model_sigma.load_state_dict(
         torch.load('Saved_results/model_sigma_initialised.pth',
                    weights_only=True))
+    with open('Saved_results/normalized_losses_pretrained.pkl', 'rb') as inp:
+        metamodel._MetaModel__normalized_losses = pickle.load(inp)
+
 
 # %%
 ''' Display sigma after initialisation '''
@@ -233,7 +242,7 @@ if fixed_point:
                           lambdas={'res': 0.01, 'DIC': 1,
                                    'obs_F_u': 1, 'BC': 1, 'obs_F_sigma': 1,
                                    'constitutive': 1},
-                          nb_steps=60,
+                          nb_steps=50,
                           nb_iter_per_step=[30, 5, 20, 20])
 
     # Save results
@@ -255,3 +264,11 @@ if fixed_point:
 X, Y = torch.meshgrid(torch.linspace(0, length, 200),
                       torch.linspace(0, heigth, 500))
 display.display_E(metamodel, X, Y)
+
+# %%
+E_est = (metamodel.mesh_E.interpolation_Q4(
+    metamodel.mesh_E.nodes, metamodel.E, metamodel.gridsize_E) * metamodel.E_ref).detach().numpy()
+E_solution = metamodel.mesh_E.interpolation_Q4(metamodel.mesh_E.nodes, metamodel.E_solution,
+                                               metamodel.gridsize_E).cpu().detach().numpy()
+
+print(np.mean(np.abs(np.divide(E_est-E_solution, E_solution))))

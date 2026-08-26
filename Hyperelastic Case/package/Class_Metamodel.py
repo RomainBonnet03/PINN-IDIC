@@ -178,7 +178,8 @@ class MetaModel():
         ###############################
 
         def J(model_u):
-            return self.__lambdas['DIC'] * 1/self.__normalized_losses['DIC'] * self.dic_model.loss_DIC(pixel_train, I_0_sub, I_t_sub, model_u)
+            # return self.__lambdas['DIC'] * 1/self.__normalized_losses['DIC'] * self.dic_model.loss_DIC(pixel_train, I_0_sub, I_t_sub, model_u)
+            return self.dic_model.loss_DIC(pixel_train, I_0_sub, I_t_sub, model_u)
 
         def gradient_descent(model_u):
             def closure():
@@ -218,7 +219,7 @@ class MetaModel():
                   " Loss: ", self.J_train.item())
 
         scale_1 = torch.mean(
-            torch.abs(u_0(self.inputs.train)[:, 1].detach()))/10
+            torch.abs(u_0(self.dic_model.from_px_2_rwc(pixel_train))[:, 1].detach()))/10
 
         self.multilevel_u.scale_factors['0,1'] = scale_1
         self.multilevel_u.scale_factors['1,1'] = scale_1
@@ -504,10 +505,8 @@ class MetaModel():
             gradient_descent(J_update_sigma)
 
             ## Update of u ##
-            parameters = list()
-            for index_domain in range(self.multilevel_u.nb_domains):
-                parameters += list(self.multilevel_u.models_u['{:d},{:d}'.format(
-                    self.multilevel_u.nb_FFlevels-1, index_domain)].parameters())
+            parameters = (list(self.multilevel_u.models_u['0,1'].parameters()) +
+                          list(self.multilevel_u.models_u['1,1'].parameters()))
 
             optimizer = torch.optim.Adam(parameters, lr=1e-4)
             for epoch in range(nb_iter_per_step[3]):

@@ -127,7 +127,7 @@ metamodel = MetaModel(device, inputs,
                       max_iter_saved=10**6)
 
 initialise_u = False
-initialise_sigma = False
+initialise_sigma = True
 fixed_point = True
 
 # %%
@@ -199,7 +199,7 @@ else:
         return u_0
 
     scale_factor = torch.mean(
-        torch.abs(u_0(inputs.train)[:, 1].detach()))/10
+        torch.abs(u_0(metamodel.dic_model.from_px_2_rwc(pixel_train))[:, 1].detach()))/10
 
     metamodel.multilevel_u.scale_factors['0,1'] = scale_factor
 

@@ -213,7 +213,7 @@ class MetaModel():
                   " Loss: ", self.J_train.item())
 
         scale_1 = torch.mean(
-            torch.abs(u_0(self.inputs.train)[:, 1].detach()))/10
+            torch.abs(u_0(self.dic_model.from_px_2_rwc(pixel_train))[:, 1].detach()))/10
 
         self.multilevel_u.scale_factors['0,1'] = scale_1
 

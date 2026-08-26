@@ -19,6 +19,8 @@ from package.Class_Inputs import Inputs
 from package.Class_MultiLevelPINN import MultiLevelPINN
 from package.Class_Metamodel import MetaModel
 from package import display
+import pickle
+from pathlib import Path
 device = torch.device('cpu')
 
 root = '/Users/romainbonnet-eymard/Desktop/These/DIC/Code Article 2/'
@@ -69,7 +71,7 @@ N_FFs = {'0,0': 0,
 shape_fncts = [alpha_mat, alpha_incl]
 
 multilevel_u = MultiLevelPINN(device, coloc_inputs, 2, 2, layers, shape_fncts, scale_factors,
-                              N_FFs, seed=None)
+                              N_FFs, seed=3112001)
 
 ## Definition of the DIC model ##
 I_0 = np.loadtxt(root+'Data/Hyper-elastic Case/I_0.txt')
@@ -98,7 +100,7 @@ dic_model = DIC(I_0_torch, I_t_torch, pixel_grid, [length, heigth])
 
 I_0_cut = I_0_torch[45:-45, :][:, 45:-45]
 
-## Definition of the metamodel ##
+# Definition of the metamodel ##z
 E_ref = 7.5
 metamodel = MetaModel(device, coloc_inputs,
                       model_P,
@@ -117,8 +119,8 @@ fixed_point = True
 ''' Initialisation of u '''
 
 if initialise_u:
-    nb_iter_level = {'0': 2000,
-                     '1': 2000}
+    nb_iter_level = {'0': 500,
+                     '1': 500}
 
     # Initialisation from previous image
     metamodel.multilevel_u.models_u['0,0'] = torch.load(root+'Data/Hyper-elastic Case/model_u_0_0_load_2kPa.pth',
@@ -167,7 +169,7 @@ else:
         return alpha_0 * u_0_0 + alpha_1 * u_1_0
 
     scale_factor = torch.mean(
-        torch.abs(u_0(coloc_inputs.train)[:, 1].detach()))/10
+        torch.abs(u_0(dic_model.from_px_2_rwc(pixel_train))[:, 1].detach()))/10
 
     metamodel.multilevel_u.scale_factors['0,1'] = scale_factor
     metamodel.multilevel_u.scale_factors['1,1'] = scale_factor
@@ -181,7 +183,7 @@ residu = (I_0_wrapped - I_0_cut.flatten().numpy()).reshape(I_0_cut.shape)
 fig, ax = plt.subplots()
 maxi = 3*np.std(residu)
 h = ax.imshow(residu, extent=[0, length, 0, heigth],
-              origin='lower', cmap='RdBu', vmin=-maxi, vmax=maxi)
+              cmap='RdBu', vmin=-maxi, vmax=maxi)
 plt.colorbar(h, ax=ax)
 ax.set_xlabel(r'x \ [mm]')
 ax.set_ylabel(r'y \ [mm]')
@@ -210,11 +212,17 @@ if initialise_sigma:
 
     torch.save(metamodel.model_P.state_dict(),
                'Saved_results/model_P_initialised.pth')
+    with open('Saved_results/normalized_losses_pretrained.pkl', 'wb') as outp:
+        pickle.dump(metamodel._MetaModel__normalized_losses,
+                    outp, pickle.HIGHEST_PROTOCOL)
+
 
 else:
     metamodel.model_P.load_state_dict(
         torch.load('Saved_results/model_P_initialised.pth',
                    weights_only=True))
+    with open('Saved_results/normalized_losses_pretrained.pkl', 'rb') as inp:
+        metamodel._MetaModel__normalized_losses = pickle.load(inp)
 
 # %%
 ''' Display sigma after initialisation '''
