@@ -7,7 +7,7 @@ It contains:
     - "MultiLevel_DIC": Corresponds to section 4.1.2 and treats the Image Correlation problem of a linear elastic plate in traction, to highlight the benefits of using a multilevel approach.
     - Elastic Case: Corresponds to section 4.2.1 and treats the measurement of the displacement field and the identification of spatially varying Youn's modulus of an elastic plate in traction.
     - Hyperelastic Case: Corresponds to section 4.2.2 and treats the measurement of the displacement field and the identification of spatially varying Youn's modulus of an hyperelastic plate in traction.
-    - Real Case: Corresponds to section 4.2.3 and treats the measurement of the displacement field and the identification of spatially varying Youn's modulus of an elastic plate in traction until its failure. The goal is to highlight the ongoing damage of the plate before through the weakening of Young's modulus. This case is drawn from a real-world experiment, detailed in ...
+    - Real Case: Corresponds to section 4.2.3 and treats the measurement of the displacement field and the identification of spatially varying Youn's modulus of an elastic plate in traction until its failure. The goal is to highlight the ongoing damage of the plate before through the weakening of Young's modulus. This case is drawn from a real-world experiment, detailed in [2].
 
 Each application case contains a "package" folder which corresponds to the backends and a "main" file which corresponds to the program to run. 
 
