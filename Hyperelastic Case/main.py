@@ -111,7 +111,7 @@ metamodel = MetaModel(device, coloc_inputs,
                       Efunc=None,
                       max_iter_saved=10**6)
 
-initialise_u = False
+initialise_u = True
 initialise_sigma = True
 fixed_point = True
 

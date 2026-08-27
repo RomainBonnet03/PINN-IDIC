@@ -79,47 +79,6 @@ def N3(x, dx, dy):
     return res
 
 
-def generate_deformed_image(I_0, u_func):
-    """
-    Compute the deformed image $I_t$, based on a reference image I_0 and an analytical displacement field u_func.
-
-    Parameters
-    ----------
-    * **I_0** (np.ndarray[float]): Grey-level image of reference I_0
-
-    * **u_func**: analytical displacement field used to deform I_0. 
-
-    Returns
-    -------
-    * np.ndarray[float]: deformed grey-level image I_t
-    """
-    I_t = np.zeros_like(I_0)
-
-    x = np.arange(0, I_0.shape[0])
-    y = np.arange(0, I_0.shape[1])
-    X, Y = np.meshgrid(x, y, indexing='ij')
-    inputs = np.vstack((X.flatten(), Y.flatten())).T
-    inputs_t = np.zeros_like(inputs)
-    index_inputs = 0
-
-    # Interpolation operator of the grey-level in I_0
-    interpolator = LinearNDInterpolator(inputs, I_0.flatten(), fill_value=0)
-
-    def phi(x, x0):  # Define the non linear mapping between a pixel x in I_0 and x0 in I_t
-        return x + u_func(x) - x0
-
-    for i in range(I_0.shape[0]):
-        for j in range(I_0.shape[1]):
-            x = np.array([i, j])
-            x_t = fsolve(phi, x0=x, args=(x))
-            inputs_t[index_inputs, :] = x_t
-            grey_level = interpolator(np.array([x_t[0], x_t[1]]))
-            I_t[i, j] = grey_level
-            index_inputs += 1
-
-    return I_t
-
-
 class DIC():
     """ 
     Build a DIC framework based on a image of reference $I_0$ and a deformed image $I_t$. The DIC Class also provides a 

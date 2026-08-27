@@ -149,9 +149,10 @@ def loss_DIC(pixel_grid, pixel_train, I_0_sub, I_t_sub, model_u):
     I_t_vec = I_t_sub.flatten()
 
     disp = model_u(from_px_2_rwc(pixel_train))
-    inputs_translate = pixel_train + disp_from_rwc_2_px(disp)
+    inputs_translate = pixel_train + disp_from_rwc_2_px(disp) # pixel grid wraped with the displacement
 
-    i_def = torch.floor(inputs_translate[:, 0]).type(torch.int)
+    # Compute the pixel coordinates of each translated point
+    i_def = torch.floor(inputs_translate[:, 0]).type(torch.int) 
     j_def = torch.floor(inputs_translate[:, 1]).type(torch.int)
 
     ij_def = torch.hstack((i_def.view(-1, 1), j_def.view(-1, 1)))
@@ -160,16 +161,18 @@ def loss_DIC(pixel_grid, pixel_train, I_0_sub, I_t_sub, model_u):
     index_bot_right = (i_def+1)*N_j + j_def + 1
     index_top_right = i_def*N_j + j_def + 1
 
+    # Keep the points that remain in the ROI  
     cond = (0 < ij_def[:, 0]) & (ij_def[:, 0] < N_i -
                                  2) & (0 < ij_def[:, 1]) & (ij_def[:, 1] < N_j-2)
     good_index = torch.where(cond)[0]
 
     I_0_predict = torch.zeros_like(I_0_vec)
 
+    # Transformation to the element of reference to evaluate the shape functions 
     coord_locales = inputs_translate[good_index] - \
         pixel_grid[index_top_left[good_index], :] - \
         torch.tensor([1/2, 1/2])
-
+    
     I_0_predict[good_index] += N0(coord_locales, dx=1, dy=1)*I_t_vec[index_top_left[good_index]] + \
         N1(coord_locales, dx=1, dy=1)*I_t_vec[index_bot_left[good_index]] + \
         N2(coord_locales, dx=1, dy=1)*I_t_vec[index_bot_right[good_index]] + \

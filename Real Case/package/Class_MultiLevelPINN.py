@@ -101,7 +101,7 @@ class MultiLevelPINN():
 
         for index_FF in range(self.nb_FFlevels):
             for index_domain in range(self.nb_domains):
-                key_dicts = '{:d},{:d}'.format(index_FF, index_domain)
+                key_dicts = '{:d},{:d}'.format(index_domain, index_FF)
                 u_value = PINN(device, inputs, layers[key_dicts],
                                activation=activation,
                                N_FF=N_FFs[key_dicts],

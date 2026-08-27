@@ -83,8 +83,8 @@ residu = (I_t_wraped - I_0_cut.flatten().cpu().numpy()
 
 fig, ax = plt.subplots()
 maxi = np.std(residu)
-ax.imshow(residu, cmap='RdBu', vmin=-3*maxi, vmax=3*maxi)
-plt.colorbar()
+h = ax.imshow(residu, cmap='RdBu', vmin=-3*maxi, vmax=3*maxi)
+plt.colorbar(h, ax = ax)
 plt.show()
 
 # %%

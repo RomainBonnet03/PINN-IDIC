@@ -108,7 +108,7 @@ I_0_cut = I_0_torch[40:-40:2, :][:, 5:-5:2]
 
 ## Definition of the metamodel ##
 
-
+# Theoretical Young's modulus field
 def Efunc(x):
     return (2000 - 1000*(1/(1+np.exp(-(x[:, 1]+heigth/(2*length)*x[:, 0]-heigth/3)*5))
                          - 1/(1+np.exp(-(x[:, 1]+heigth/(2*length)*x[:, 0]-heigth/3-heigth/8)*5)))) - 1500*np.exp(-(((x[:, 0]-2*length/3)/3)**2+((x[:, 1]-2*heigth/3)/5)**2))

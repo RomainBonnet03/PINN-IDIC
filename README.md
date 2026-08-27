@@ -2,7 +2,7 @@
 This repository regroups the code developed and used to write the article "An integrated PINN-DIC approach for displacement measurement and material identification", R. Bonnet-Eymard, P. Escandes, R. Bouclier
 
 It contains:
-    - "Data" folder: speckle images (as .tif or .txt) used for each numerical experiments. For the synthetic elastic and hyperelastic test cases, the reference images correspond, respectively, to Sample 14 and Sample 3 of the *DIC Challenge 1.0* ([1]). For the real case, the images are drawn from [2]. 
+    - "Data" folder: speckle images (as .tif or .txt) used for each numerical experiments. For the "Star" test case, we used the "Star1NoNoise" sample of the *DIC Challenge 2.0* ([3]). For the synthetic elastic and hyperelastic test cases, the reference images correspond, respectively, to Sample 14 and Sample 3 of the *DIC Challenge 1.0* ([1]). For the real case, the images are drawn from [2]. 
     - "MultiDomain_DIC": Corresponds to section 4.1.1 and treats the Image Correlation problem for the "Star" example provided by the *DIC Challenge 2.0* ([3]), to highlight the benefits of using a domain decomposition approach.
     - "MultiLevel_DIC": Corresponds to section 4.1.2 and treats the Image Correlation problem of a linear elastic plate in traction, to highlight the benefits of using a multilevel approach.
     - Elastic Case: Corresponds to section 4.2.1 and treats the measurement of the displacement field and the identification of spatially varying Youn's modulus of an elastic plate in traction.
