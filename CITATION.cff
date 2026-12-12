@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "integrated-pinn-dic"
+authors:
+  - family-names: "Bonnet-Eymard"
+    given-names: "Romain"
+    orcid: "https://orcid.org/0009-0009-4982-5672"
+  - family-names: "Escande"
+    given-names: "Paul"
+    orcid: "https://orcid.org/0009-0008-2602-7937"
+  - family-names: "Bouclier"
+    given-names: "Robin"
+    orcid: "https://orcid.org/0000-0002-6265-4726"
