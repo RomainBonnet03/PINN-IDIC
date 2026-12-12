@@ -1,5 +1,7 @@
-# An-integrated-PINN-DIC-approach-for-displacement-measurement-and-material-identification
-This repository regroups the code developed and used to write the article "An integrated PINN-DIC approach for displacement measurement and material identification", R. Bonnet-Eymard, P. Escandes, R. Bouclier
+# PINN-IDIC
+A Python library to identify spatially varying material properties from grey-level images, based on a Physics-Informed-Neural-Network framework.  
+
+This repository regroups the code developed and used to write the article "An integrated PINN-DIC approach for displacement measurement and material identification", R. Bonnet-Eymard, P. Escandes, R. Bouclier, Journal of Theoretical Computational and Applied Mechanics, 2026. 
 
 It contains:
     - "Data" folder: speckle images (as .tif or .txt) used for each numerical experiments. For the "Star" test case, we used the "Star1NoNoise" sample of the *DIC Challenge 2.0* ([3]). For the synthetic elastic and hyperelastic test cases, the reference images correspond, respectively, to Sample 14 and Sample 3 of the *DIC Challenge 1.0* ([1]). For the real case, the images are drawn from [2]. 
