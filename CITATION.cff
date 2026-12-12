@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "integrated-pinn-dic"
+title: "PINN-IDIC"
 authors:
   - family-names: "Bonnet-Eymard"
     given-names: "Romain"
